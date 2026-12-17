@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: #1a1c21;
+    background: #f5f4f0;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 1120px;
+    min-height: 100vh;
+    background: #f5f4f0;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d6d3cc;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b8b4ab;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-white rounded-2xl border border-paper-300/80 shadow-soft;
+  }
+  .label {
+    @apply block text-[11px] font-semibold tracking-[0.08em] uppercase text-ink-600 mb-1.5;
+  }
+  .input {
+    @apply w-full rounded-lg border border-paper-300 bg-white px-3 py-2.5 text-sm text-ink-900 placeholder:text-ink-600/50 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 active:bg-brand-800 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-lg border border-paper-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-paper-100 active:bg-paper-200 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-ink-600 transition hover:bg-paper-100 hover:text-ink-900;
+  }
+}
